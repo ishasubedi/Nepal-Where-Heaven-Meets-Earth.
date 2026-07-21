@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign in — Hidden Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: {
+      himalaya: { 950: '#0B2438' }, everest: { 700: '#1E4E6B' },
+      rhododendron: { 600: '#C22B2B', 700: '#9E2222' }, golden: { 500: '#C99A3C' },
+      stone: { 300: '#B7B5AE', 400: '#9C9A93' }, snow: { 50: '#FAFBF9' },
+    },
+    fontFamily: { display: ['Fraunces','serif'], body: ['Manrope','sans-serif'] },
+  } } }
+</script>
+<style>
+  body { background:#0B2438; }
+  .field-error { color:#C22B2B; font-size:12px; margin-top:4px; }
+  .hero-bg { background: radial-gradient(120% 90% at 20% 0%, rgba(201,154,60,0.16), transparent 55%), linear-gradient(200deg, #1E4E6B 0%, #0B2438 60%); }
+  .view { display:none; }
+  .view.active { display:block; }
+</style>
+</head>
+<body class="text-snow-50 font-body antialiased">
+
+<div class="min-h-screen grid md:grid-cols-2">
+  <div class="hidden md:flex flex-col justify-between p-12 relative overflow-hidden bg-everest-700/30 hero-bg">
+    <span class="font-display text-lg">Hidden Nepal</span>
+    <div>
+      <p class="font-display text-4xl leading-tight max-w-sm">Beyond every mountain lies another story</p>
+      <p class="text-stone-300 mt-4 max-w-sm text-sm">Join travelers exploring Nepal's mountains, valleys, and villages most maps don't name.</p>
+    </div>
+    <svg viewBox="0 0 1200 160" class="w-full h-auto opacity-70"><path d="M0,152 L200,120 L400,60 L600,40 L700,20 L800,10 L900,30 L1200,152" fill="none" stroke="#C99A3C" stroke-width="2"/></svg>
+  </div>
+
+  <div class="flex flex-col justify-center px-8 sm:px-16 py-16">
+    <div class="w-full max-w-sm mx-auto">
+
+      <div id="view-login" class="view active">
+        <h1 class="font-display" style="font-size:clamp(1.5rem,3.5vw,2.5rem)">Welcome back</h1>
+        <p class="text-stone-400 text-sm mb-8">Sign in to continue planning your journey.</p>
+        <form id="login-form" class="space-y-4" novalidate>
+          <div>
+            <label class="text-sm text-stone-300 block mb-1.5">Email</label>
+            <input type="email" id="login-email" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500" />
+            <p class="field-error hidden" id="login-email-error"></p>
+          </div>
+          <div>
+            <div class="flex justify-between items-baseline mb-1.5">
+              <label class="text-sm text-stone-300">Password</label>
+              <a href="#" onclick="show('forgot')" class="text-xs text-golden-500 hover:underline">Forgot password?</a>
+            </div>
+            <input type="password" id="login-password" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500" />
+            <p class="field-error hidden" id="login-password-error"></p>
+          </div>
+          <p class="field-error hidden" id="login-server-error"></p>
+          <button type="submit" class="w-full bg-rhododendron-600 hover:bg-rhododendron-700 transition-colors font-medium py-3 rounded-full">Sign in</button>
+          <button type="button" class="w-full border border-white/20 hover:border-white/40 transition-colors font-medium py-3 rounded-full">Continue with Google</button>
+        </form>
+        <p class="text-sm text-stone-400 mt-8">New to Hidden Nepal? <a href="#" onclick="show('register')" class="text-golden-500 hover:underline">Create an account</a></p>
+      </div>
+
+      <div id="view-register" class="view">
+        <h1 class="font-display" style="font-size:clamp(1.5rem,3.5vw,2.5rem)">Create your account</h1>
+        <p class="text-stone-400 text-sm mb-8">A few details and you're in.</p>
+        <form id="register-form" class="space-y-4" novalidate>
+          <div>
+            <label class="text-sm text-stone-300 block mb-1.5">Full name</label>
+            <input id="reg-name" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500" />
+            <p class="field-error hidden" id="reg-name-error"></p>
+          </div>
+          <div>
+            <label class="text-sm text-stone-300 block mb-1.5">Email</label>
+            <input type="email" id="reg-email" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500" />
+            <p class="field-error hidden" id="reg-email-error"></p>
+          </div>
+          <div>
+            <label class="text-sm text-stone-300 block mb-1.5">Password</label>
+            <input type="password" id="reg-password" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500" />
+            <p class="field-error hidden" id="reg-password-error"></p>
+          </div>
+          <div>
+            <label class="text-sm text-stone-300 block mb-1.5">Confirm password</label>
+            <input type="password" id="reg-confirm" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500" />
+            <p class="field-error hidden" id="reg-confirm-error"></p>
+          </div>
+          <div>
+            <label class="text-sm text-stone-300 block mb-1.5">I'm joining as</label>
+            <select class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500">
+              <option>Tourist</option><option>Guide</option><option>Hotel owner</option><option>Homestay owner</option><option>Blogger</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-rhododendron-600 hover:bg-rhododendron-700 transition-colors font-medium py-3 rounded-full">Create account</button>
+        </form>
+        <p class="text-sm text-stone-400 mt-8">Already have an account? <a href="#" onclick="show('login')" class="text-golden-500 hover:underline">Sign in</a></p>
+      </div>
+
+      <div id="view-forgot" class="view">
+        <h1 class="font-display" style="font-size:clamp(1.5rem,3.5vw,2.5rem)">Reset your password</h1>
+        <p class="text-stone-400 text-sm mb-8">Enter your email and we'll send you a reset link.</p>
+        <form id="forgot-form" class="space-y-4" novalidate>
+          <div>
+            <label class="text-sm text-stone-300 block mb-1.5">Email</label>
+            <input type="email" id="forgot-email" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500" />
+            <p class="field-error hidden" id="forgot-email-error"></p>
+          </div>
+          <button type="submit" class="w-full bg-rhododendron-600 hover:bg-rhododendron-700 transition-colors font-medium py-3 rounded-full">Send reset link</button>
+        </form>
+        <p class="text-sm text-stone-400 mt-8"><a href="#" onclick="show('login')" class="text-golden-500 hover:underline">Back to sign in</a></p>
+      </div>
+
+      <div id="view-sent" class="view">
+        <h1 class="font-display" style="font-size:clamp(1.5rem,3.5vw,2.5rem)">Check your inbox</h1>
+        <p class="text-stone-300 text-sm mt-4">If an account exists for that email, we've sent a link to reset your password.</p>
+        <a href="#" onclick="show('login')" class="text-golden-500 text-sm hover:underline mt-6 inline-block">Back to sign in</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function show(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+}
+
+function setError(id, msg) {
+  const el = document.getElementById(id + '-error');
+  if (msg) { el.textContent = msg; el.classList.remove('hidden'); }
+  else { el.classList.add('hidden'); }
+}
+
+document.getElementById('login-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+  let ok = true;
+  if (!/^\S+@\S+\.\S+$/.test(email)) { setError('login-email', 'Enter a valid email'); ok = false; } else setError('login-email', null);
+  if (password.length < 8) { setError('login-password', 'Password must be at least 8 characters'); ok = false; } else setError('login-password', null);
+  setError('login-server', null);
+  if (ok) setError('login-server', "This is a static preview — wire it to POST /api/auth/login to actually sign in.");
+});
+
+document.getElementById('register-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('reg-name').value;
+  const email = document.getElementById('reg-email').value;
+  const password = document.getElementById('reg-password').value;
+  const confirm = document.getElementById('reg-confirm').value;
+  let ok = true;
+  if (name.trim().length < 2) { setError('reg-name', 'Enter your name'); ok = false; } else setError('reg-name', null);
+  if (!/^\S+@\S+\.\S+$/.test(email)) { setError('reg-email', 'Enter a valid email'); ok = false; } else setError('reg-email', null);
+  if (password.length < 8) { setError('reg-password', 'At least 8 characters'); ok = false; } else setError('reg-password', null);
+  if (confirm !== password) { setError('reg-confirm', "Passwords don't match"); ok = false; } else setError('reg-confirm', null);
+});
+
+document.getElementById('forgot-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = document.getElementById('forgot-email').value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) { setError('forgot-email', 'Enter a valid email'); return; }
+  setError('forgot-email', null);
+  show('sent');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Explore — Hidden Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: {
+      himalaya: { 950: '#0B2438' }, everest: { 700: '#1E4E6B' }, sky: { 400: '#8FCBE0' },
+      golden: { 500: '#C99A3C' }, stone: { 300: '#B7B5AE', 400: '#9C9A93' }, snow: { 50: '#FAFBF9' },
+    },
+    fontFamily: { display: ['Fraunces','serif'], body: ['Manrope','sans-serif'], data: ['"IBM Plex Mono"','monospace'] },
+  } } }
+</script>
+<style>
+  body { background:#0B2438; }
+  input[type=checkbox] { accent-color:#C99A3C; }
+  input[type=range] { accent-color:#C99A3C; }
+  .card-img { transition:transform .7s ease; }
+  .card:hover .card-img { transform:scale(1.06); }
+  .chip { transition: all .15s ease; }
+</style>
+</head>
+<body class="text-snow-50 font-body antialiased">
+
+<header class="flex items-center justify-between px-8 md:px-16 py-6">
+  <span class="font-display text-lg tracking-wide">Hidden Nepal</span>
+  <nav class="hidden md:flex items-center gap-8 text-sm text-stone-300">
+    <a href="#" class="text-golden-500">Destinations</a><a href="#" class="hover:text-snow-50">Hidden gems</a><a href="#" class="hover:text-snow-50">Adventure</a>
+  </nav>
+</header>
+
+<section class="px-8 md:px-16 pb-24">
+  <h1 class="font-display mb-10" style="font-size:clamp(2rem,5vw,4rem)">Explore every corner of Nepal</h1>
+  <div class="flex flex-col md:flex-row gap-10">
+
+    <aside class="w-full md:w-64 flex-shrink-0">
+      <div class="flex items-center justify-between mb-6">
+        <p class="font-data text-xs uppercase tracking-wide text-stone-400">Filters</p>
+        <button id="reset" class="text-xs text-golden-500 hover:underline">Reset</button>
+      </div>
+
+      <div class="mb-8">
+        <p class="text-sm font-medium mb-3">Category</p>
+        <div class="flex gap-2" id="category-chips">
+          <button data-cat="all" class="chip text-xs px-3 py-1.5 rounded-full border bg-golden-500 border-golden-500 text-himalaya-950">All</button>
+          <button data-cat="famous" class="chip text-xs px-3 py-1.5 rounded-full border border-white/20 text-stone-300">Famous</button>
+          <button data-cat="hidden" class="chip text-xs px-3 py-1.5 rounded-full border border-white/20 text-stone-300">Hidden gems</button>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <p class="text-sm font-medium mb-3">Province</p>
+        <div class="space-y-2" id="province-list"></div>
+      </div>
+
+      <div class="mb-8">
+        <p class="text-sm font-medium mb-3">Difficulty</p>
+        <div class="space-y-2" id="difficulty-list"></div>
+      </div>
+
+      <div>
+        <p class="text-sm font-medium mb-3">Max budget: <span id="budget-out" class="text-golden-500 font-data">$4,000</span></p>
+        <input type="range" min="100" max="4000" step="100" value="4000" id="budget" class="w-full" />
+      </div>
+    </aside>
+
+    <div class="flex-1">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <input type="text" id="q" placeholder="Search destinations, activities, tags…" class="w-full sm:w-96 bg-everest-700/30 border border-white/15 rounded-full px-5 py-2.5 text-sm placeholder:text-stone-400 focus:outline-none focus:border-golden-500" />
+          <p class="text-xs text-stone-400 mt-2" id="result-count">12 destinations match</p>
+        </div>
+        <select id="sort" class="bg-everest-700/30 border border-white/15 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500">
+          <option value="name">Sort: A–Z</option>
+          <option value="budget-low">Sort: budget, low to high</option>
+          <option value="budget-high">Sort: budget, high to low</option>
+          <option value="elevation">Sort: elevation, high to low</option>
+        </select>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="results"></div>
+      <div id="empty-state" class="hidden flex-col items-center justify-center py-24 text-center">
+        <p class="font-display text-xl mb-2">No destinations match yet</p>
+        <p class="text-stone-400 text-sm">Try widening the budget or clearing a filter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 px-8 md:px-16 py-12 text-stone-400 text-sm">© 2026 Hidden Nepal.</footer>
+
+<script>
+const PROVINCES = ['Province 1','Bagmati','Gandaki','Lumbini','Karnali','Sudurpashchim','Madhesh'];
+const DIFFICULTIES = ['easy','moderate','challenging','extreme'];
+const DATA = [
+  { name:'Everest Base Camp', category:'famous', province:'Province 1', difficulty:'challenging', budgetMin:1200, budgetMax:2200, elevation:5364, hue:'#1E4E6B' },
+  { name:'Annapurna Circuit', category:'famous', province:'Gandaki', difficulty:'moderate', budgetMin:900, budgetMax:1600, elevation:5416, hue:'#2B6284' },
+  { name:'Pokhara', category:'famous', province:'Gandaki', difficulty:'easy', budgetMin:200, budgetMax:800, elevation:822, hue:'#1E4E6B' },
+  { name:'Lumbini', category:'famous', province:'Lumbini', difficulty:'easy', budgetMin:150, budgetMax:500, elevation:150, hue:'#2B6284' },
+  { name:'Chitwan National Park', category:'famous', province:'Bagmati', difficulty:'easy', budgetMin:250, budgetMax:700, elevation:415, hue:'#1E4E6B' },
+  { name:'Upper Dolpo', category:'hidden', province:'Karnali', difficulty:'extreme', budgetMin:2200, budgetMax:3800, elevation:3700, hue:'#2F5233' },
+  { name:'Tsum Valley', category:'hidden', province:'Gandaki', difficulty:'challenging', budgetMin:1100, budgetMax:1900, elevation:3700, hue:'#3E6C44' },
+  { name:'Rara Lake', category:'hidden', province:'Karnali', difficulty:'moderate', budgetMin:800, budgetMax:1500, elevation:2990, hue:'#2F5233' },
+  { name:'Ghalegaun', category:'hidden', province:'Gandaki', difficulty:'easy', budgetMin:150, budgetMax:400, elevation:2100, hue:'#3E6C44' },
+  { name:'Khaptad National Park', category:'hidden', province:'Sudurpashchim', difficulty:'moderate', budgetMin:400, budgetMax:900, elevation:3300, hue:'#2F5233' },
+  { name:'Ilam Tea Gardens', category:'hidden', province:'Province 1', difficulty:'easy', budgetMin:150, budgetMax:450, elevation:1200, hue:'#3E6C44' },
+  { name:'Panch Pokhari', category:'hidden', province:'Bagmati', difficulty:'challenging', budgetMin:500, budgetMax:1000, elevation:4100, hue:'#2F5233' },
+];
+
+const state = { q:'', category:'all', provinces:[], difficulties:[], maxBudget:4000, sort:'name' };
+
+const provinceList = document.getElementById('province-list');
+PROVINCES.forEach(p => {
+  const label = document.createElement('label');
+  label.className = 'flex items-center gap-2 text-sm text-stone-300 cursor-pointer';
+  label.innerHTML = `<input type="checkbox" value="${p}"> ${p}`;
+  label.querySelector('input').addEventListener('change', e => {
+    if (e.target.checked) state.provinces.push(p); else state.provinces = state.provinces.filter(x => x !== p);
+    render();
+  });
+  provinceList.appendChild(label);
+});
+
+const difficultyList = document.getElementById('difficulty-list');
+DIFFICULTIES.forEach(d => {
+  const label = document.createElement('label');
+  label.className = 'flex items-center gap-2 text-sm text-stone-300 cursor-pointer capitalize';
+  label.innerHTML = `<input type="checkbox" value="${d}"> ${d}`;
+  label.querySelector('input').addEventListener('change', e => {
+    if (e.target.checked) state.difficulties.push(d); else state.difficulties = state.difficulties.filter(x => x !== d);
+    render();
+  });
+  difficultyList.appendChild(label);
+});
+
+document.querySelectorAll('#category-chips button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.category = btn.dataset.cat;
+    document.querySelectorAll('#category-chips button').forEach(b => {
+      b.className = 'chip text-xs px-3 py-1.5 rounded-full border border-white/20 text-stone-300';
+    });
+    btn.className = 'chip text-xs px-3 py-1.5 rounded-full border bg-golden-500 border-golden-500 text-himalaya-950';
+    render();
+  });
+});
+
+document.getElementById('budget').addEventListener('input', e => {
+  state.maxBudget = Number(e.target.value);
+  document.getElementById('budget-out').textContent = '$' + state.maxBudget.toLocaleString();
+  render();
+});
+document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; render(); });
+document.getElementById('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+document.getElementById('reset').addEventListener('click', () => {
+  state.q=''; state.category='all'; state.provinces=[]; state.difficulties=[]; state.maxBudget=4000; state.sort='name';
+  document.getElementById('q').value=''; document.getElementById('sort').value='name'; document.getElementById('budget').value=4000;
+  document.getElementById('budget-out').textContent='$4,000';
+  document.querySelectorAll('#province-list input, #difficulty-list input').forEach(i => i.checked = false);
+  document.querySelectorAll('#category-chips button').forEach(b => {
+    b.className = 'chip text-xs px-3 py-1.5 rounded-full border border-white/20 text-stone-300';
+  });
+  document.querySelector('#category-chips button[data-cat="all"]').className = 'chip text-xs px-3 py-1.5 rounded-full border bg-golden-500 border-golden-500 text-himalaya-950';
+  render();
+});
+
+function render() {
+  let list = DATA.filter(d => {
+    if (state.q && !(d.name.toLowerCase().includes(state.q.toLowerCase()))) return false;
+    if (state.category !== 'all' && d.category !== state.category) return false;
+    if (state.provinces.length && !state.provinces.includes(d.province)) return false;
+    if (state.difficulties.length && !state.difficulties.includes(d.difficulty)) return false;
+    if (d.budgetMin > state.maxBudget) return false;
+    return true;
+  });
+  if (state.sort === 'budget-low') list.sort((a,b) => a.budgetMin - b.budgetMin);
+  else if (state.sort === 'budget-high') list.sort((a,b) => b.budgetMax - a.budgetMax);
+  else if (state.sort === 'elevation') list.sort((a,b) => b.elevation - a.elevation);
+  else list.sort((a,b) => a.name.localeCompare(b.name));
+
+  document.getElementById('result-count').textContent = `${list.length} destination${list.length === 1 ? '' : 's'} match`;
+  const results = document.getElementById('results');
+  const empty = document.getElementById('empty-state');
+  if (list.length === 0) {
+    results.classList.add('hidden'); empty.classList.remove('hidden'); empty.classList.add('flex');
+    return;
+  }
+  results.classList.remove('hidden'); empty.classList.add('hidden'); empty.classList.remove('flex');
+  results.innerHTML = list.map(d => `
+    <div class="card group relative h-72 rounded-xl overflow-hidden">
+      <div class="card-img absolute inset-0" style="background:linear-gradient(160deg, ${d.hue}, #0B2438)"></div>
+      <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(11,36,56,.92), rgba(11,36,56,.05) 60%)"></div>
+      <div class="absolute top-4 left-4">
+        <span class="text-xs px-2.5 py-1 rounded-full font-data ${d.category === 'hidden' ? 'bg-golden-500' : 'bg-sky-400'} text-himalaya-950">
+          ${d.category === 'hidden' ? 'Hidden gem' : 'Famous'}
+        </span>
+      </div>
+      <div class="absolute bottom-0 p-5">
+        <p class="font-display text-xl">${d.name}</p>
+        <p class="font-data text-xs text-golden-500 mt-1">${d.province} · ${d.elevation.toLocaleString()}m · $${d.budgetMin.toLocaleString()}+</p>
+      </div>
+    </div>`).join('');
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Book your trip — Hidden Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: {
+      himalaya: { 950: '#0B2438' }, everest: { 700: '#1E4E6B' },
+      rhododendron: { 600: '#C22B2B', 700: '#9E2222' }, golden: { 500: '#C99A3C', 400:'#D6B562' },
+      stone: { 300: '#B7B5AE', 400: '#9C9A93' }, snow: { 50: '#FAFBF9' },
+    },
+    fontFamily: { display: ['Fraunces','serif'], body: ['Manrope','sans-serif'], data: ['"IBM Plex Mono"','monospace'] },
+  } } }
+</script>
+<style>
+  body { background:#0B2438; }
+  input[type=number], input[type=date], input, textarea, select { color-scheme: dark; }
+  .pkg { transition: all .15s ease; cursor:pointer; }
+  .pkg.selected { border-color:#C99A3C; background:rgba(201,154,60,0.1); }
+  .view { display:none; } .view.active { display:block; }
+</style>
+</head>
+<body class="text-snow-50 font-body antialiased">
+
+<header class="flex items-center justify-between px-8 md:px-16 py-6">
+  <span class="font-display text-lg tracking-wide">Hidden Nepal</span>
+</header>
+
+<div id="view-form" class="view active">
+<section class="px-8 md:px-16 pb-24">
+  <p class="font-data text-xs uppercase tracking-widest text-golden-500 mb-2">Karnali Province · Dolpa</p>
+  <h1 class="font-display mb-10" style="font-size:clamp(2rem,5vw,4rem)">Book your trip to Upper Dolpo</h1>
+
+  <div class="grid lg:grid-cols-[1fr_340px] gap-12">
+    <div class="space-y-10">
+      <div>
+        <p class="font-medium mb-4">Choose a package</p>
+        <div class="grid sm:grid-cols-2 gap-4" id="packages">
+          <div class="pkg selected border border-white/15 rounded-xl p-5" data-pkg="self_guided" data-mult="1">
+            <div class="flex justify-between items-baseline mb-2"><span class="font-display text-lg">Self-guided</span><span class="font-data text-xs text-golden-500">×1</span></div>
+            <p class="text-stone-400 text-sm">Just the permits and route notes — you're on your own.</p>
+          </div>
+          <div class="pkg border border-white/15 rounded-xl p-5" data-pkg="guided" data-mult="1.4">
+            <div class="flex justify-between items-baseline mb-2"><span class="font-display text-lg">Guided</span><span class="font-data text-xs text-golden-500">×1.4</span></div>
+            <p class="text-stone-400 text-sm">A licensed local guide for the whole trip.</p>
+          </div>
+          <div class="pkg border border-white/15 rounded-xl p-5" data-pkg="porter_guide" data-mult="1.7">
+            <div class="flex justify-between items-baseline mb-2"><span class="font-display text-lg">Guide + porter</span><span class="font-data text-xs text-golden-500">×1.7</span></div>
+            <p class="text-stone-400 text-sm">Guide plus a porter to carry the heavy gear.</p>
+          </div>
+          <div class="pkg border border-white/15 rounded-xl p-5" data-pkg="full_service" data-mult="2.2">
+            <div class="flex justify-between items-baseline mb-2"><span class="font-display text-lg">Full service</span><span class="font-data text-xs text-golden-500">×2.2</span></div>
+            <p class="text-stone-400 text-sm">Guide, porter, all meals, and teahouse bookings arranged.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div><label class="text-sm text-stone-300 block mb-1.5">Departure date</label><input type="date" id="date" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500" /></div>
+        <div><label class="text-sm text-stone-300 block mb-1.5">Travelers</label><input type="number" id="travelers" min="1" max="20" value="2" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500" /></div>
+      </div>
+
+      <div>
+        <p class="font-medium mb-4">Contact details</p>
+        <div class="grid sm:grid-cols-2 gap-6 mb-6">
+          <div><label class="text-sm text-stone-300 block mb-1.5">Full name</label><input id="name" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500" /></div>
+          <div><label class="text-sm text-stone-300 block mb-1.5">Phone</label><input id="phone" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500" /></div>
+        </div>
+        <label class="text-sm text-stone-300 block mb-1.5">Email</label>
+        <input type="email" id="email" class="w-full bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-golden-500 mb-6" />
+      </div>
+
+      <p id="form-error" class="text-rhododendron-600 text-sm hidden"></p>
+      <button id="submit-btn" class="bg-rhododendron-600 hover:bg-rhododendron-700 transition-colors font-medium px-8 py-3.5 rounded-full">Confirm booking</button>
+    </div>
+
+    <aside class="bg-everest-700/40 border border-white/10 rounded-xl p-6 h-fit sticky top-8">
+      <p class="font-data text-xs uppercase tracking-wide text-stone-400 mb-4">Price summary</p>
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between"><span class="text-stone-300">Base price</span><span class="font-data">$2,200</span></div>
+        <div class="flex justify-between"><span class="text-stone-300" id="pkg-label">Self-guided (×1)</span><span class="font-data" id="per-person">$2,200 / person</span></div>
+        <div class="flex justify-between"><span class="text-stone-300">Travelers</span><span class="font-data" id="travelers-out">×2</span></div>
+      </div>
+      <div class="border-t border-white/10 mt-4 pt-4 flex justify-between items-baseline">
+        <span class="font-display text-lg">Total</span>
+        <span class="font-data text-golden-500 text-xl" id="total-out">$4,400</span>
+      </div>
+      <p class="text-stone-400 text-xs mt-4">A deposit may be required to confirm — full terms shown at checkout.</p>
+    </aside>
+  </div>
+</section>
+</div>
+
+<div id="view-confirm" class="view">
+<section class="px-8 md:px-16 pb-24">
+  <div class="max-w-lg mx-auto text-center py-16">
+    <p class="font-data text-xs uppercase tracking-widest text-golden-500 mb-3">Booking confirmed</p>
+    <h1 class="font-display text-h1 mb-6">You're going to Upper Dolpo</h1>
+    <div class="bg-everest-700/40 border border-white/10 rounded-xl p-8 text-left">
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <p class="text-stone-400 text-xs uppercase">Confirmation code</p>
+          <p class="font-data text-golden-500 text-lg" id="confirm-code">HN-X7F3K9</p>
+        </div>
+        <div class="w-16 h-16 bg-snow-50 rounded grid grid-cols-4 grid-rows-4 gap-0.5 p-1.5" id="qr"></div>
+      </div>
+      <dl class="space-y-2 text-sm">
+        <div class="flex justify-between"><dt class="text-stone-400">Departure</dt><dd id="confirm-date"></dd></div>
+        <div class="flex justify-between"><dt class="text-stone-400">Travelers</dt><dd id="confirm-travelers"></dd></div>
+        <div class="flex justify-between"><dt class="text-stone-400">Total paid</dt><dd class="font-data text-golden-500" id="confirm-total"></dd></div>
+      </dl>
+    </div>
+    <div class="flex gap-4 justify-center mt-8">
+      <a href="#" onclick="location.reload()" class="text-golden-500 text-sm hover:underline">Book another trip</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+  const BASE = 2200;
+  let selectedPkg = { key:'self_guided', label:'Self-guided', mult:1 };
+
+  document.querySelectorAll('.pkg').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.pkg').forEach(p => p.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedPkg = { key: el.dataset.pkg, label: el.querySelector('.font-display').textContent, mult: parseFloat(el.dataset.mult) };
+      updatePrice();
+    });
+  });
+  document.getElementById('travelers').addEventListener('input', updatePrice);
+
+  function updatePrice() {
+    const travelers = Math.max(1, Number(document.getElementById('travelers').value) || 1);
+    const perPerson = Math.round(BASE * selectedPkg.mult);
+    const total = perPerson * travelers;
+    document.getElementById('pkg-label').textContent = `${selectedPkg.label} (×${selectedPkg.mult})`;
+    document.getElementById('per-person').textContent = `$${perPerson.toLocaleString()} / person`;
+    document.getElementById('travelers-out').textContent = `×${travelers}`;
+    document.getElementById('total-out').textContent = `$${total.toLocaleString()}`;
+  }
+  updatePrice();
+
+  const qr = document.getElementById('qr');
+  for (let i = 0; i < 16; i++) {
+    const cell = document.createElement('div');
+    if ((i * 7) % 3 === 0) cell.className = 'bg-himalaya-950';
+    qr.appendChild(cell);
+  }
+
+  document.getElementById('submit-btn').addEventListener('click', () => {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const date = document.getElementById('date').value;
+    const err = document.getElementById('form-error');
+    if (!date) { err.textContent = 'Choose a departure date.'; err.classList.remove('hidden'); return; }
+    if (!name || !email || !phone) { err.textContent = 'Fill in your contact details.'; err.classList.remove('hidden'); return; }
+    err.classList.add('hidden');
+
+    const travelers = document.getElementById('travelers').value;
+    const total = document.getElementById('total-out').textContent;
+    document.getElementById('confirm-code').textContent = 'HN-' + Math.random().toString(36).slice(2,8).toUpperCase();
+    document.getElementById('confirm-date').textContent = new Date(date).toLocaleDateString();
+    document.getElementById('confirm-travelers').textContent = travelers;
+    document.getElementById('confirm-total').textContent = total;
+
+    document.getElementById('view-form').classList.remove('active');
+    document.getElementById('view-confirm').classList.add('active');
+    window.scrollTo(0,0);
+  });
+</script>
+</body>
+</html>

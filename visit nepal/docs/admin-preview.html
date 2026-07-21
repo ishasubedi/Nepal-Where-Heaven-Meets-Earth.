@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Hidden Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: {
+      himalaya: { 950: '#0B2438' }, everest: { 700: '#1E4E6B' },
+      rhododendron: { 600: '#C22B2B' }, golden: { 500: '#C99A3C' },
+      stone: { 300: '#B7B5AE', 400: '#9C9A93' }, snow: { 50: '#FAFBF9' }, forest: {600:'#3E6C44'},
+    },
+    fontFamily: { display: ['Fraunces','serif'], body: ['Manrope','sans-serif'], data: ['"IBM Plex Mono"','monospace'] },
+  } } }
+</script>
+<style>
+  body { background:#0B2438; }
+  .navlink.active { background: rgba(201,154,60,.15); color:#C99A3C; }
+  .tab { display:none; } .tab.active { display:block; }
+</style>
+</head>
+<body class="text-snow-50 font-body antialiased">
+
+<div class="flex min-h-screen">
+  <aside class="w-56 flex-shrink-0 border-r border-white/10 min-h-screen py-8 px-4">
+    <p class="font-display text-lg px-3 mb-8">Hidden Nepal</p>
+    <nav class="space-y-1">
+      <button class="navlink active w-full text-left block px-3 py-2 rounded-lg text-sm text-stone-300" data-tab="dashboard">Dashboard</button>
+      <button class="navlink w-full text-left block px-3 py-2 rounded-lg text-sm text-stone-300" data-tab="destinations">Destinations</button>
+      <button class="navlink w-full text-left block px-3 py-2 rounded-lg text-sm text-stone-300" data-tab="bookings">Bookings</button>
+      <button class="navlink w-full text-left block px-3 py-2 rounded-lg text-sm text-stone-300" data-tab="users">Users</button>
+    </nav>
+  </aside>
+
+  <main class="flex-1 p-8 md:p-12">
+
+    <div id="tab-dashboard" class="tab active">
+      <h1 class="font-display mb-8" style="font-size:clamp(2rem,5vw,4rem)">Dashboard</h1>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <div class="bg-everest-700/30 border border-white/10 rounded-xl p-6"><p class="font-data text-xs uppercase text-stone-400">Users</p><p class="font-display text-3xl mt-2">1,284</p></div>
+        <div class="bg-everest-700/30 border border-white/10 rounded-xl p-6"><p class="font-data text-xs uppercase text-stone-400">Destinations</p><p class="font-display text-3xl mt-2">12</p></div>
+        <div class="bg-everest-700/30 border border-white/10 rounded-xl p-6"><p class="font-data text-xs uppercase text-stone-400">Bookings</p><p class="font-display text-3xl mt-2">347</p></div>
+        <div class="bg-everest-700/30 border border-white/10 rounded-xl p-6"><p class="font-data text-xs uppercase text-stone-400">Revenue</p><p class="font-display text-3xl mt-2">$412,600</p><p class="text-stone-400 text-xs mt-1">Confirmed + completed bookings</p></div>
+      </div>
+      <p class="font-data text-xs uppercase text-stone-400 mb-4">Recent bookings</p>
+      <div class="border border-white/10 rounded-xl overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-everest-700/30 text-stone-400 text-left"><tr><th class="px-4 py-3 font-normal">Code</th><th class="px-4 py-3 font-normal">Destination</th><th class="px-4 py-3 font-normal">Travelers</th><th class="px-4 py-3 font-normal">Total</th><th class="px-4 py-3 font-normal">Status</th></tr></thead>
+          <tbody>
+            <tr class="border-t border-white/10"><td class="px-4 py-3 font-data text-golden-500">HN-7F3K9Q</td><td class="px-4 py-3">Upper Dolpo</td><td class="px-4 py-3">2</td><td class="px-4 py-3 font-data">$4,400</td><td class="px-4 py-3">confirmed</td></tr>
+            <tr class="border-t border-white/10"><td class="px-4 py-3 font-data text-golden-500">HN-A1B2C3</td><td class="px-4 py-3">Everest Base Camp</td><td class="px-4 py-3">4</td><td class="px-4 py-3 font-data">$6,720</td><td class="px-4 py-3">pending</td></tr>
+            <tr class="border-t border-white/10"><td class="px-4 py-3 font-data text-golden-500">HN-Z9Y8X7</td><td class="px-4 py-3">Rara Lake</td><td class="px-4 py-3">3</td><td class="px-4 py-3 font-data">$3,150</td><td class="px-4 py-3">completed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-destinations" class="tab">
+      <div class="flex items-center justify-between mb-8">
+        <h1 class="font-display" style="font-size:clamp(2rem,5vw,4rem)">Destinations</h1>
+        <button id="add-dest-btn" class="bg-rhododendron-600 hover:bg-rhododendron-700 transition-colors text-sm font-medium px-5 py-2.5 rounded-full">+ Add destination</button>
+      </div>
+      <div id="add-dest-form" class="hidden grid sm:grid-cols-4 gap-4 mb-8 bg-everest-700/20 border border-white/10 rounded-xl p-5">
+        <input id="dest-name" placeholder="Destination name" class="bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm" />
+        <input id="dest-province" placeholder="Province" class="bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm" />
+        <select id="dest-category" class="bg-everest-700/30 border border-white/15 rounded-lg px-4 py-2.5 text-sm"><option value="hidden">Hidden gem</option><option value="famous">Famous</option></select>
+        <button id="save-dest-btn" class="bg-golden-500 text-himalaya-950 font-medium rounded-lg text-sm">Save</button>
+      </div>
+      <div class="border border-white/10 rounded-xl overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-everest-700/30 text-stone-400 text-left"><tr><th class="px-4 py-3 font-normal">Name</th><th class="px-4 py-3 font-normal">Province</th><th class="px-4 py-3 font-normal">Category</th><th class="px-4 py-3 font-normal">Rating</th><th class="px-4 py-3 font-normal"></th></tr></thead>
+          <tbody id="dest-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-bookings" class="tab">
+      <h1 class="font-display mb-8" style="font-size:clamp(2rem,5vw,4rem)">Bookings</h1>
+      <div class="border border-white/10 rounded-xl overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-everest-700/30 text-stone-400 text-left"><tr><th class="px-4 py-3 font-normal">Code</th><th class="px-4 py-3 font-normal">Destination</th><th class="px-4 py-3 font-normal">Travelers</th><th class="px-4 py-3 font-normal">Total</th><th class="px-4 py-3 font-normal">Status</th></tr></thead>
+          <tbody id="booking-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-users" class="tab">
+      <h1 class="font-display mb-8" style="font-size:clamp(2rem,5vw,4rem)">Users</h1>
+      <div class="border border-white/10 rounded-xl overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-everest-700/30 text-stone-400 text-left"><tr><th class="px-4 py-3 font-normal">Name</th><th class="px-4 py-3 font-normal">Email</th><th class="px-4 py-3 font-normal">Verified</th><th class="px-4 py-3 font-normal">Role</th></tr></thead>
+          <tbody id="user-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+document.querySelectorAll('.navlink').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.navlink').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+document.getElementById('add-dest-btn').addEventListener('click', () => {
+  document.getElementById('add-dest-form').classList.toggle('hidden');
+});
+document.getElementById('save-dest-btn').addEventListener('click', () => {
+  const name = document.getElementById('dest-name').value || 'Untitled';
+  const province = document.getElementById('dest-province').value || '—';
+  const category = document.getElementById('dest-category').value;
+  destinations.unshift({ name, province, category, rating: 0, reviews: 0 });
+  renderDestinations();
+  document.getElementById('add-dest-form').classList.add('hidden');
+  document.getElementById('dest-name').value = ''; document.getElementById('dest-province').value = '';
+});
+
+let destinations = [
+  { name:'Upper Dolpo', province:'Karnali', category:'hidden', rating:4.8, reviews:62 },
+  { name:'Everest Base Camp', province:'Province 1', category:'famous', rating:4.9, reviews:340 },
+  { name:'Rara Lake', province:'Karnali', category:'hidden', rating:4.7, reviews:28 },
+  { name:'Pokhara', province:'Gandaki', category:'famous', rating:4.6, reviews:512 },
+];
+function renderDestinations() {
+  document.getElementById('dest-rows').innerHTML = destinations.map((d,i) => `
+    <tr class="border-t border-white/10">
+      <td class="px-4 py-3">${d.name}</td>
+      <td class="px-4 py-3 text-stone-300">${d.province}</td>
+      <td class="px-4 py-3 capitalize">${d.category}</td>
+      <td class="px-4 py-3 font-data text-golden-500">${d.rating.toFixed(1)} (${d.reviews})</td>
+      <td class="px-4 py-3 text-right"><button onclick="deleteDest(${i})" class="text-rhododendron-600 text-xs hover:underline">Delete</button></td>
+    </tr>`).join('');
+}
+function deleteDest(i) { destinations.splice(i,1); renderDestinations(); }
+renderDestinations();
+
+const bookings = [
+  { code:'HN-7F3K9Q', dest:'Upper Dolpo', travelers:2, total:4400, status:'confirmed' },
+  { code:'HN-A1B2C3', dest:'Everest Base Camp', travelers:4, total:6720, status:'pending' },
+  { code:'HN-Z9Y8X7', dest:'Rara Lake', travelers:3, total:3150, status:'completed' },
+];
+function renderBookings() {
+  document.getElementById('booking-rows').innerHTML = bookings.map((b,i) => `
+    <tr class="border-t border-white/10">
+      <td class="px-4 py-3 font-data text-golden-500">${b.code}</td>
+      <td class="px-4 py-3">${b.dest}</td>
+      <td class="px-4 py-3">${b.travelers}</td>
+      <td class="px-4 py-3 font-data">$${b.total.toLocaleString()}</td>
+      <td class="px-4 py-3">
+        <select onchange="bookings[${i}].status=this.value" class="bg-everest-700/30 border border-white/15 rounded-lg px-3 py-1.5 text-xs capitalize">
+          ${['pending','confirmed','cancelled','completed'].map(s => `<option value="${s}" ${s===b.status?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+    </tr>`).join('');
+}
+renderBookings();
+
+const users = [
+  { name:'Marek S.', email:'marek@example.com', verified:true, role:'tourist' },
+  { name:'Pemba Sherpa', email:'pemba@example.com', verified:true, role:'guide' },
+  { name:'Aiko T.', email:'aiko@example.com', verified:false, role:'tourist' },
+];
+const ROLES = ['tourist','guide','hotel_owner','homestay_owner','photographer','blogger','moderator','admin','super_admin'];
+function renderUsers() {
+  document.getElementById('user-rows').innerHTML = users.map((u,i) => `
+    <tr class="border-t border-white/10">
+      <td class="px-4 py-3">${u.name}</td>
+      <td class="px-4 py-3 text-stone-300">${u.email}</td>
+      <td class="px-4 py-3">${u.verified ? '<span class="text-forest-600 text-xs">Verified</span>' : '<span class="text-stone-400 text-xs">Unverified</span>'}</td>
+      <td class="px-4 py-3">
+        <select onchange="users[${i}].role=this.value" class="bg-everest-700/30 border border-white/15 rounded-lg px-3 py-1.5 text-xs">
+          ${ROLES.map(r => `<option value="${r}" ${r===u.role?'selected':''}>${r.replace('_',' ')}</option>`).join('')}
+        </select>
+      </td>
+    </tr>`).join('');
+}
+renderUsers();
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hidden Nepal — preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          himalaya: { 950: '#0B2438' },
+          everest: { 700: '#1E4E6B' },
+          sky: { 400: '#8FCBE0' },
+          rhododendron: { 600: '#C22B2B', 700: '#9E2222' },
+          golden: { 500: '#C99A3C' },
+          stone: { 300: '#B7B5AE', 400: '#9C9A93' },
+          snow: { 50: '#FAFBF9' },
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Manrope', 'sans-serif'],
+          data: ['"IBM Plex Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+<style>
+  body { background:#0B2438; }
+  .hero-bg {
+    background:
+      radial-gradient(120% 90% at 15% 100%, rgba(194,43,43,0.18), transparent 55%),
+      radial-gradient(90% 70% at 85% 0%, rgba(201,154,60,0.16), transparent 55%),
+      linear-gradient(200deg, #142F44 0%, #0B2438 55%, #071A29 100%);
+  }
+  .fade-up { opacity:0; transform:translateY(20px); animation:fadeUp .9s ease-out forwards; }
+  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+  .card:hover .card-img { transform:scale(1.06); }
+  .card-img { transition:transform .7s ease; }
+  ::-webkit-scrollbar { height:6px; }
+  ::-webkit-scrollbar-thumb { background:#2B6284; border-radius:4px; }
+</style>
+</head>
+<body class="text-snow-50 font-body antialiased">
+
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 md:px-16 py-6 fade-up" style="animation-delay:.3s">
+  <span class="font-display text-lg tracking-wide">Hidden Nepal</span>
+  <nav class="hidden md:flex items-center gap-8 text-sm text-stone-300">
+    <a href="#" class="hover:text-snow-50">Destinations</a>
+    <a href="#" class="hover:text-snow-50">Hidden gems</a>
+    <a href="#" class="hover:text-snow-50">Adventure</a>
+    <a href="#" class="hover:text-snow-50">Culture</a>
+    <a href="#" class="hover:text-snow-50">Plan my journey</a>
+  </nav>
+  <button class="hidden md:block border border-golden-500 text-golden-500 text-sm px-5 py-2 rounded-full hover:bg-golden-500 hover:text-himalaya-950 transition-colors">Sign in</button>
+</header>
+
+<section class="relative h-screen w-full overflow-hidden hero-bg">
+  <div class="relative z-10 h-full flex flex-col justify-end px-8 md:px-16 pb-32">
+    <p class="fade-up font-data text-sm tracking-[0.2em] text-golden-500 uppercase mb-4" style="animation-delay:.2s">
+      27.9881&deg; N &middot; 86.9250&deg; E &mdash; and 76 districts more
+    </p>
+    <h1 class="fade-up font-display leading-[0.95] max-w-4xl" style="font-size:clamp(2.75rem,8vw,8.75rem); animation-delay:.4s">
+      Beyond every mountain<br />lies another story
+    </h1>
+    <p class="fade-up mt-6 max-w-xl text-stone-300 text-lg" style="animation-delay:.7s">
+      Explore the world's highest mountains, sacred monasteries, hidden valleys, crystal lakes, untouched forests, and authentic Himalayan culture.
+    </p>
+    <div class="fade-up mt-10 flex flex-wrap gap-4" style="animation-delay:.9s">
+      <button class="bg-rhododendron-600 hover:bg-rhododendron-700 transition-colors px-7 py-3 rounded-full font-medium">Explore Nepal</button>
+      <button class="border border-white/40 hover:border-white transition-colors px-7 py-3 rounded-full">Hidden gems</button>
+      <button class="border border-white/40 hover:border-white transition-colors px-7 py-3 rounded-full">Plan my journey</button>
+    </div>
+  </div>
+  <div class="absolute bottom-0 left-0 right-0 z-10">
+    <svg id="ridgeline-hero" viewBox="0 0 1200 160" class="w-full h-auto" preserveAspectRatio="none" role="img" aria-label="Skyline of Nepal's eight-thousand-metre peaks"></svg>
+  </div>
+</section>
+
+<section class="relative px-8 md:px-16 py-24">
+  <div class="mb-16">
+    <div class="flex items-baseline justify-between mb-6">
+      <h3 class="font-display" style="font-size:clamp(1.5rem,3.5vw,2.5rem)">The Nepal you know</h3>
+      <span class="font-data text-xs uppercase tracking-wide text-sky-400">4 of many</span>
+    </div>
+    <div class="flex gap-5 overflow-x-auto pb-4" id="row-famous"></div>
+  </div>
+  <div class="mb-4">
+    <div class="flex items-baseline justify-between mb-6">
+      <h3 class="font-display" style="font-size:clamp(1.5rem,3.5vw,2.5rem)">The Nepal beyond the map</h3>
+      <span class="font-data text-xs uppercase tracking-wide text-golden-500">4 of many</span>
+    </div>
+    <div class="flex gap-5 overflow-x-auto pb-4" id="row-hidden"></div>
+  </div>
+  <svg id="ridgeline-mid" viewBox="0 0 1200 160" class="w-full h-auto mt-8 opacity-60" preserveAspectRatio="none"></svg>
+</section>
+
+<footer class="border-t border-white/10 px-8 md:px-16 py-12">
+  <div class="flex flex-col md:flex-row justify-between gap-8">
+    <div>
+      <p class="font-display text-lg">Hidden Nepal</p>
+      <p class="text-stone-400 text-sm mt-2 max-w-xs">Discover beyond the Himalayas — built with respect for the land and the communities who call it home.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-8 text-sm">
+      <div><p class="text-golden-500 font-data text-xs uppercase mb-3">Explore</p><ul class="space-y-2 text-stone-400"><li>Destinations</li><li>Hidden gems</li><li>Adventure</li></ul></div>
+      <div><p class="text-golden-500 font-data text-xs uppercase mb-3">Plan</p><ul class="space-y-2 text-stone-400"><li>Trip planner</li><li>Guides</li><li>Homestays</li></ul></div>
+      <div><p class="text-golden-500 font-data text-xs uppercase mb-3">About</p><ul class="space-y-2 text-stone-400"><li>Our story</li><li>Sustainable tourism</li><li>Contact</li></ul></div>
+    </div>
+  </div>
+  <p class="text-stone-400 text-xs mt-12">&copy; 2026 Hidden Nepal.</p>
+</footer>
+
+<script>
+  const PEAKS = [
+    { name: 'Dhaulagiri I', elevation: 8167 },
+    { name: 'Annapurna I', elevation: 8091 },
+    { name: 'Manaslu', elevation: 8163 },
+    { name: 'Makalu', elevation: 8485 },
+    { name: 'Lhotse', elevation: 8516 },
+    { name: 'Everest', elevation: 8849 },
+    { name: 'Kanchenjunga', elevation: 8586 },
+  ];
+  const W = 1200, H = 160, BASE_Y = H - 8, MIN_E = 7800, MAX_E = 8849;
+  function toY(e) { const t = (e - MIN_E) / (MAX_E - MIN_E); return BASE_Y - t * (H - 40); }
+  function buildRidgeline(svgId) {
+    const svg = document.getElementById(svgId);
+    const step = W / (PEAKS.length - 1);
+    const pts = PEAKS.map((p, i) => ({ ...p, x: i * step, y: toY(p.elevation) }));
+    const d = 'M0,' + BASE_Y + ' ' + pts.map(p => `L${p.x},${p.y}`).join(' ') + ` L${W},${BASE_Y}`;
+    const ns = 'http://www.w3.org/2000/svg';
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', '#C99A3C');
+    path.setAttribute('stroke-width', '2');
+    path.setAttribute('pathLength', '1');
+    path.style.strokeDasharray = '1';
+    path.style.strokeDashoffset = '1';
+    path.style.transition = 'stroke-dashoffset 1.8s ease-out';
+    svg.appendChild(path);
+    requestAnimationFrame(() => requestAnimationFrame(() => { path.style.strokeDashoffset = '0'; }));
+    pts.forEach(p => {
+      const g = document.createElementNS(ns, 'g');
+      const circle = document.createElementNS(ns, 'circle');
+      circle.setAttribute('cx', p.x); circle.setAttribute('cy', p.y); circle.setAttribute('r', 3); circle.setAttribute('fill', '#C99A3C');
+      const text = document.createElementNS(ns, 'text');
+      text.setAttribute('x', p.x); text.setAttribute('y', p.y - 12); text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('fill', '#FAFBF9'); text.setAttribute('font-size', '13'); text.setAttribute('font-family', 'IBM Plex Mono, monospace');
+      text.style.opacity = '0'; text.style.transition = 'opacity .2s';
+      text.textContent = `${p.name} · ${p.elevation.toLocaleString()}m`;
+      g.addEventListener('mouseenter', () => { circle.setAttribute('r', 5); text.style.opacity = '1'; });
+      g.addEventListener('mouseleave', () => { circle.setAttribute('r', 3); text.style.opacity = '0'; });
+      g.appendChild(circle); g.appendChild(text); svg.appendChild(g);
+    });
+  }
+  buildRidgeline('ridgeline-hero');
+  buildRidgeline('ridgeline-mid');
+
+  const FAMOUS = [
+    { name: 'Everest region', region: 'Province 1', elevation: '8,849m', hue: '#1E4E6B' },
+    { name: 'Annapurna', region: 'Gandaki', elevation: '8,091m', hue: '#2B6284' },
+    { name: 'Pokhara', region: 'Gandaki', elevation: '822m', hue: '#1E4E6B' },
+    { name: 'Lumbini', region: 'Lumbini', elevation: '150m', hue: '#2B6284' },
+  ];
+  const HIDDEN = [
+    { name: 'Upper Dolpo', region: 'Karnali', elevation: '3,700m', hue: '#2F5233' },
+    { name: 'Tsum Valley', region: 'Gandaki', elevation: '3,700m', hue: '#3E6C44' },
+    { name: 'Limi Valley', region: 'Karnali', elevation: '3,700m', hue: '#2F5233' },
+    { name: 'Rara Lake', region: 'Karnali', elevation: '2,990m', hue: '#3E6C44' },
+  ];
+  function renderRow(containerId, items) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = items.map(d => `
+      <div class="card group relative min-w-[260px] h-[340px] rounded-xl overflow-hidden flex-shrink-0" style="background:${d.hue}">
+        <div class="card-img absolute inset-0" style="background:linear-gradient(160deg, ${d.hue}, #0B2438)"></div>
+        <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(11,36,56,.92), rgba(11,36,56,.05) 60%)"></div>
+        <div class="absolute bottom-0 p-5">
+          <p class="font-display text-xl">${d.name}</p>
+          <p class="font-data text-xs text-golden-500 mt-1">${d.region} · ${d.elevation}</p>
+        </div>
+      </div>`).join('');
+  }
+  renderRow('row-famous', FAMOUS);
+  renderRow('row-hidden', HIDDEN);
+</script>
+</body>
+</html>
